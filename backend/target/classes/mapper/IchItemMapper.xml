@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.feiyi.mapper.IchItemMapper">
+    <select id="findAll" resultType="com.example.feiyi.entity.IchItem">
+        select * from ich_item
+    </select>
+    
+    <select id="findById" parameterType="long" resultType="com.example.feiyi.entity.IchItem">
+        select * from ich_item where id = #{id}
+    </select>
+    
+    <insert id="insert" parameterType="com.example.feiyi.entity.IchItem">
+        insert into ich_item (name, category_id, region_id, level, thumbnail_url, video_url, brief, detail, inheritor, view_count, create_time, update_time)
+        values (#{name}, #{categoryId}, #{regionId}, #{level}, #{thumbnailUrl}, #{videoUrl}, #{brief}, #{detail}, #{inheritor}, #{viewCount}, now(), now())
+    </insert>
+    
+    <update id="update" parameterType="com.example.feiyi.entity.IchItem">
+        update ich_item set
+        name = #{name},
+        category_id = #{categoryId},
+        region_id = #{regionId},
+        level = #{level},
+        thumbnail_url = #{thumbnailUrl},
+        video_url = #{videoUrl},
+        brief = #{brief},
+        detail = #{detail},
+        inheritor = #{inheritor},
+        view_count = #{viewCount},
+        update_time = now()
+        where id = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="long">
+        delete from ich_item where id = #{id}
+    </delete>
+</mapper>
